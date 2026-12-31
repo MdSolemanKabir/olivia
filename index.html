@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>A Little World Just for You ❤️</title>
+    <meta name="claude:search"
+        content="A romantic New Year surprise page with a password gate, a love letter in an envelope, fireworks and a photo frame. Midnight, burgundy and champagne gold, with soft music.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Parisienne&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark;
+            box-sizing: border-box;
+            --night: #06040c;
+            --wine: #4a0d26;
+            --pink: #f4b6c6;
+            --gold: #e8cc93;
+            --white: #fff6ec;
+            padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0)
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden
+        }
+
+        body {
+            background: radial-gradient(ellipse at 50% 115%, var(--wine), var(--night) 68%);
+            color: var(--white);
+            font: clamp(18px, 2.6vw, 22px)/1.6 'Cormorant Garamond', Georgia, serif;
+            text-align: center
+        }
+
+        canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none
+        }
+
+        section {
+            position: absolute;
+            inset: 0;
+            overflow-y: auto;
+            display: flex;
+            padding: 60px 22px 40px;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.06);
+            filter: blur(10px);
+            transition: 1.4s
+        }
+
+        section.on {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            filter: none
+        }
+
+        .in {
+            margin: auto;
+            width: min(620px, 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px
+        }
+
+        h1,
+        h2 {
+            font-weight: 400;
+            font-size: clamp(34px, 7vw, 58px);
+            line-height: 1.15;
+            text-wrap: balance
+        }
+
+        .script {
+            font-family: Parisienne, cursive;
+            color: var(--gold)
+        }
+
+        button,
+        input {
+            font: inherit;
+            color: var(--white);
+            background: #ffffff0d;
+            border: 1px solid #e8cc9388;
+            border-radius: 40px;
+            padding: 10px 26px
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        button:hover {
+            background: #e8cc9326
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--pink);
+            outline-offset: 3px
+        }
+
+        input {
+            text-align: center;
+            width: min(300px, 100%)
+        }
+
+        #unlock {
+            width: 84px;
+            height: 76px;
+            border: 0;
+            padding: 0;
+            background: none;
+            font-size: 70px;
+            line-height: 1;
+            color: var(--pink);
+            filter: drop-shadow(0 0 16px #f4b6c6);
+            animation: beat 1.6s infinite
+        }
+
+        #err {
+            color: var(--pink);
+            min-height: 1.6em
+        }
+
+        .shake {
+            animation: shake .4s
+        }
+
+        @keyframes shake {
+            25% {
+                transform: translateX(-9px)
+            }
+
+            75% {
+                transform: translateX(9px)
+            }
+        }
+
+        @keyframes beat {
+            15% {
+                transform: scale(1.12)
+            }
+
+            30% {
+                transform: scale(1)
+            }
+        }
+
+        .frame {
+            position: relative;
+            width: min(340px, 78vw, 46vh);
+            aspect-ratio: 3/4;
+            flex: none;
+            padding: 10px;
+            border-radius: 50% 50% 14px 14px/38% 38% 14px 14px;
+            background: linear-gradient(130deg, var(--gold), #7c5a2b, #fff0c9, #9c7437, var(--gold));
+            background-size: 300%;
+            animation: shine 8s linear infinite;
+            box-shadow: 0 0 60px #f4b6c655;
+            transition: transform .3s
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 300%
+            }
+        }
+
+        .pic {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: inherit;
+            background: var(--wine);
+            display: grid;
+            place-items: center
+        }
+
+        .pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: zoom 16s ease-in-out infinite alternate
+        }
+
+        @keyframes zoom {
+            to {
+                transform: scale(1.12)
+            }
+        }
+
+        #env {
+            position: relative;
+            width: min(320px, 82vw);
+            height: 210px;
+            margin-top: 20px;
+            border: 0;
+            border-radius: 8px;
+            padding: 0;
+            background: #7a1f43;
+            box-shadow: 0 20px 50px #000a;
+            perspective: 800px
+        }
+
+        #flap {
+            position: absolute;
+            inset: 0 0 auto;
+            height: 62%;
+            background: #8f2a51;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top;
+            transition: transform .9s
+        }
+
+        #seal {
+            position: absolute;
+            left: 50%;
+            top: 62%;
+            translate: -50% -50%;
+            font-size: 56px;
+            color: var(--gold);
+            transition: .5s
+        }
+
+        .open #flap {
+            transform: rotateX(180deg)
+        }
+
+        .open #seal {
+            opacity: 0
+        }
+
+        #paper {
+            display: none;
+            width: 100%;
+            text-align: left;
+            background: linear-gradient(#fffaf1, #f8e9d6);
+            color: #4a1a2a;
+            border-radius: 6px;
+            padding: 30px 24px;
+            white-space: pre-wrap;
+            font: clamp(19px, 4.6vw, 23px)/1.75 Parisienne, cursive;
+            box-shadow: 0 0 50px #e8cc9344;
+            animation: rise 1.2s both
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(80px) scale(.8)
+            }
+        }
+
+        #clock {
+            font-size: clamp(44px, 13vw, 100px);
+            color: var(--gold);
+            font-variant-numeric: tabular-nums;
+            text-shadow: 0 0 30px #e8cc9388;
+            line-height: 1.1
+        }
+
+        #ctl {
+            position: fixed;
+            top: calc(10px + env(safe-area-inset-top, 0px));
+            right: 10px;
+            display: none;
+            gap: 8px;
+            z-index: 5
+        }
+
+        #ctl button {
+            font-size: 15px;
+            padding: 4px 14px
+        }
+
+        .heart {
+            font-size: 90px;
+            color: #ff7d9f;
+            animation: beat 1.4s infinite;
+            text-shadow: 0 0 40px #ff5c88
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition-duration: .01s !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="sky"></canvas>
+    <div id="ctl"><button id="play">Pause music</button><button id="mute">Mute</button></div>
+
+    <section class="on">
+        <form class="in" id="gate">
+            <h1>Hey beautiful, someone has a surprise for you…</h1>
+            <input id="pw" type="password" placeholder="Our magic word" aria-label="Password" autocomplete="off">
+            <button id="unlock" aria-label="Unlock">♥</button>
+            <p id="err" role="alert"></p>
+        </form>
+    </section>
+
+    <section>
+        <div class="in">
+            <h1>Welcome to my little universe, <span class="script">Dipi</span>.</h1>
+            <h2>This little world exists only for you.</h2><button class="next">Come inside</button>
+        </div>
+    </section>
+
+    <section>
+        <div class="in">
+            <div class="frame">
+                <div class="pic"></div>
+            </div>
+            <h2 class="script">My favourite view</h2><button class="next">I wrote you something</button>
+        </div>
+    </section>
+
+    <section>
+        <div class="in"><button id="env" aria-label="Open the letter"><span id="flap"></span><span
+                    id="seal">♥</span></button>
+            <p id="hint">Tap the seal to open</p>
+            <div id="paper"></div><button class="next" id="after" hidden>Celebrate with me</button>
+        </div>
+    </section>
+
+    <section id="party">
+        <div class="in">
+            <h2 id="label">Until our new year</h2>
+            <div id="clock" aria-live="off"></div>
+            <h2>365 new chances, but I’d still choose you every single time.</h2><button id="ten">Count down with
+                me</button><button class="next">One last thing</button>
+        </div>
+    </section>
+
+    <section>
+        <div class="in">
+            <div class="frame">
+                <div class="pic"></div>
+            </div>
+            <h2>New Year. Same Love. More Memories. Just Us.</h2>
+            <p class="script" style="font-size:1.4em">You’re my favourite part of every year.</p>
+            <div class="heart">♥</div>
+        </div>
+    </section>
+
+    <script>
+        /* Paste her photo here as a data: URI */
+        const PHOTO = "olivia.jpeg"; /* optional, leave empty for a placeholder */
+        const KEY = "c3VuZmxvd2Vy"; /* temporary password, encoded */
+        const LETTER = `My Dearest Dipi,
+
+Another year is about to begin, and there's one thing I want you to know.
+
+Out of all the beautiful things life could have given me, I'm grateful that it gave me you.
+
+I don't know what the new year has planned for us, but I know one thing: I want you in every chapter of it.
+
+I want more laughs, more silly conversations, more late-night talks, more memories and more moments where we choose each other.
+
+I may not always be perfect at expressing my feelings, but please never doubt how special you are to me.
+
+Thank you for being my favourite person.
+
+Happy New Year, my love.
+Here's to another year of us. ❤️
+
+Forever yours.`;
+        const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
+        all('.pic').forEach(p => p.innerHTML = PHOTO ? `<img src="${PHOTO}" alt="Dipi">` : '<p>Your photo<br>will glow here ♥</p>');
+        let scene = 0, party = false;
+        function go(n) { scene = n; all('section').forEach((s, i) => { s.classList.toggle('on', i == n); s.inert = i != n }); party = n == 4 || n == 5; if (party) for (let i = 0; i < 4; i++)setTimeout(boom, i * 400) }
+        all('section').forEach((s, i) => s.inert = i > 0);
+        all('.next').forEach(b => b.onclick = () => go(scene + 1));
+
+        /* music: soft generated piano-like arpeggios */
+        let ac, gain, step = 0, muted = false;
+        function note(f, t, d, v) { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .04); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(gain); o.start(t); o.stop(t + d) }
+        function music() {
+            try {
+                ac = new (window.AudioContext || window.webkitAudioContext)(); gain = ac.createGain(); gain.connect(ac.destination);
+                const chords = [[48, 64, 67, 71], [45, 60, 64, 69], [41, 60, 65, 69], [43, 59, 62, 67]], hz = m => 440 * 2 ** ((m - 69) / 12);
+                setInterval(() => { if (ac.state != 'running') return; const c = chords[(step >> 3) % 4], t = ac.currentTime + .05, i = step % 8; if (!i) note(hz(c[0]), t, 4, .12); note(hz(c[[1, 2, 3, 2, 1, 3, 2, 3][i]] + (i == 5 ? 12 : 0)), t, 1.8, .07); step++ }, 430); $('#ctl').style.display = 'flex'
+            } catch (e) { }
+        }
+        $('#play').onclick = e => { const on = ac.state == 'running'; on ? ac.suspend() : ac.resume(); e.target.textContent = on ? 'Play music' : 'Pause music' };
+        $('#mute').onclick = e => { muted = !muted; gain.gain.value = muted ? 0 : 1; e.target.textContent = muted ? 'Unmute' : 'Mute' };
+
+        $('#gate').onsubmit = e => {
+            e.preventDefault(); const v = $('#pw').value.trim().toLowerCase();
+            if (btoa(unescape(encodeURIComponent(v))) == KEY) { music(); $('#pw').blur(); for (let i = 0; i < 60; i++)spark(W / 2, H / 2, i % 2 ? '#f4b6c6' : '#e8cc93', i % 3 == 0); go(1) }
+            else { $('#err').textContent = "Oops! That's not the magic word, sweetheart."; const g = $('#gate'); g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake') }
+        };
+
+        $('#env').onclick = function () { if (this.classList.contains('open')) return; this.classList.add('open'); setTimeout(() => { this.style.display = $('#hint').style.display = 'none'; const p = $('#paper'); p.style.display = 'block'; const c = Array.from(LETTER); let i = 0; const t = setInterval(() => { p.textContent += c[i++]; const s = p.closest('section'); if (s.scrollHeight - s.scrollTop - s.clientHeight < 90) s.scrollTop = s.scrollHeight; if (i >= c.length) { clearInterval(t); $('#after').hidden = false } }, 38) }, 1100) };
+
+        const NY = new Date(2027, 0, 1); let counting = 0;
+        function tick() {
+            if (counting) return; const s = Math.floor((NY - Date.now()) / 1000); if (s <= 0) { $('#label').textContent = 'Happy New Year, my love'; $('#clock').textContent = '2027'; return }
+            $('#clock').textContent = [s / 3600, s / 60 % 60, s % 60].map(x => String(Math.floor(x)).padStart(2, '0')).join(':')
+        }
+        tick(); setInterval(tick, 1000);
+        $('#ten').onclick = () => { if (counting) return; let n = 10; $('#label').textContent = 'Close your eyes and make a wish'; $('#clock').textContent = n; counting = setInterval(() => { if (--n > 0) $('#clock').textContent = n; else { clearInterval(counting); counting = 0; $('#clock').textContent = '♥'; $('#label').textContent = 'Here’s to us'; for (let i = 0; i < 7; i++)setTimeout(boom, i * 250) } }, 1000) };
+
+        /* sky */
+        const cv = $('#sky'), x = cv.getContext('2d'); let W, H, stars, P = [];
+        function size() { const d = Math.min(devicePixelRatio, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); stars = Array.from({ length: 130 }, () => [Math.random() * W, Math.random() * H, Math.random() * 1.4 + .2, Math.random() * 7]) }
+        size(); addEventListener('resize', size);
+        function spark(a, b, c, heart) { const r = Math.random() * 6.3, v = Math.random() * 4 + 1; P.push({ x: a, y: b, vx: Math.cos(r) * v, vy: Math.sin(r) * v, g: .03, l: 1, d: .011, c, s: heart ? 16 : 2.5, h: heart ? '♥' : '' }) }
+        function boom() { const a = W * (.15 + Math.random() * .7), b = H * (.1 + Math.random() * .4); for (let i = 0; i < 55; i++)spark(a, b, Math.random() < .7 ? '#e8cc93' : '#f4b6c6', i % 11 == 0) }
+        let last = 0;
+        function draw(t) {
+            requestAnimationFrame(draw); const k = Math.min((t - last) / 16.7 || 1, 3); last = t; x.clearRect(0, 0, W, H);
+            for (const s of stars) { x.globalAlpha = .35 + .35 * Math.sin(t / 900 + s[3]); x.fillStyle = '#fff6ec'; x.beginPath(); x.arc(s[0], s[1], s[2], 0, 7); x.fill() }
+            if (scene > 0 && Math.random() < .07 * k) { const petal = scene == 2 || scene == 5 && Math.random() < .5; P.push({ x: Math.random() * W, y: petal ? -20 : H + 20, vx: Math.random() - .5, vy: petal ? 1.1 : -1, g: 0, l: 1, d: .0018, c: petal ? '#f5c542' : '#f4b6c6', s: 12 + Math.random() * 12, h: petal ? 'petal' : '♥' }) }
+            if (party && Math.random() < .018 * k) boom();
+            P = P.filter(p => (p.l -= p.d * k) > 0);
+            for (const p of P) {
+                p.vy += p.g * k; p.x += p.vx * k; p.y += p.vy * k; x.globalAlpha = Math.min(p.l, .85); x.fillStyle = p.c;
+                if (p.h == '♥') { x.font = p.s + 'px serif'; x.fillText('♥', p.x, p.y) } else { x.beginPath(); p.h ? x.ellipse(p.x, p.y, p.s / 2, p.s / 5, p.y / 40, 0, 7) : x.arc(p.x, p.y, p.s, 0, 7); x.fill() }
+            }
+            x.globalAlpha = 1
+        }
+        requestAnimationFrame(draw);
+        addEventListener('pointermove', e => all('.frame').forEach(f => f.style.transform = `perspective(900px) rotateY(${(e.clientX / W - .5) * 10}deg) rotateX(${(.5 - e.clientY / H) * 8}deg)`));
+    </script>
+</body>
+
+</html>
